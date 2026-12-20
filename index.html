@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 旺年會抽獎系統｜版本挑選</title>
+
+  <!-- 載入 Inter、Noto Sans TC 與 Cinzel 字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind 自訂主題與字型設定
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', '"Microsoft JhengHei"', '"PingFang TC"', 'sans-serif'],
+            display: ['"Cinzel"', '"Noto Sans TC"', 'Georgia', 'serif']
+          },
+          colors: {
+            apple: {
+              50: '#f5fbed',
+              100: '#e8f5d5',
+              200: '#cfeab0',
+              500: '#63b11b',
+              600: '#4c960e',
+              700: '#397508',
+              900: '#18300e'
+            },
+            champagne: {
+              50: '#fffef9',
+              100: '#fbf1d6',
+              200: '#f4e0ac',
+              400: '#d89f20',
+              500: '#b87e0c',
+              600: '#8c5a04',
+              900: '#2f1b03'
+            },
+            emeraldRoyal: {
+              600: '#0a6d46',
+              700: '#075234',
+              800: '#043823'
+            }
+          },
+          keyframes: {
+            slowSpin: {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' }
+            },
+            fadeSlide: {
+              '0%': { opacity: '0', transform: 'translateY(8px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            }
+          },
+          animation: {
+            slowSpin: 'slowSpin 42s linear infinite',
+            fadeSlide: 'fadeSlide 0.25s ease-out forwards'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen overflow-x-hidden font-sans text-stone-900 antialiased bg-[#f7f9f2] bg-[radial-gradient(ellipse_75%_60%_at_12%_10%,rgba(202,235,160,0.45)_0%,transparent_58%),radial-gradient(ellipse_75%_60%_at_88%_12%,rgba(248,224,158,0.48)_0%,transparent_58%),radial-gradient(ellipse_60%_50%_at_50%_100%,rgba(232,244,218,0.55)_0%,transparent_65%)]">
+
+  <!-- Toast 訊息提示容器 -->
+  <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none px-4"></div>
+
+  <!-- 主要內容容器 -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 flex flex-col gap-7 sm:gap-9 min-h-screen">
+
+    <!-- 頁首品牌與標題區 -->
+    <header class="flex flex-col items-center text-center gap-3.5 pt-1">
+      <div class="flex items-center gap-3.5 bg-white/85 backdrop-blur-md border border-stone-200/80 shadow-sm rounded-full px-4 py-2 sm:px-5 sm:py-2.5">
+        <!-- EVERGREEN 地球羅盤 SVG LOGO -->
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full p-[2px] bg-[linear-gradient(135deg,#008c3b_0%,#f2c85b_100%)] shadow-sm shrink-0">
+          <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+            <svg class="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EVERGREEN">
+              <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#007a33" stroke-width="5.2" />
+              <g fill="none" stroke="#e85a2a" stroke-width="2" stroke-linecap="round">
+                <circle cx="50" cy="50" r="39.5" />
+                <line x1="50" y1="10.5" x2="50" y2="89.5" />
+                <ellipse cx="50" cy="50" rx="15" ry="39.5" />
+                <ellipse cx="50" cy="50" rx="28" ry="39.5" />
+                <line x1="10.5" y1="50" x2="89.5" y2="50" />
+                <path d="M 14.5 32 Q 50 40 85.5 32" />
+                <path d="M 14.5 68 Q 50 60 85.5 68" />
+              </g>
+              <g stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round">
+                <path d="M50 50 L29 29 L47 41 Z" fill="#005a25" />
+                <path d="M50 50 L29 29 L41 47 Z" fill="#008c3b" />
+                <path d="M50 50 L71 29 L59 47 Z" fill="#005a25" />
+                <path d="M50 50 L71 29 L53 41 Z" fill="#008c3b" />
+                <path d="M50 50 L71 71 L53 59 Z" fill="#005a25" />
+                <path d="M50 50 L71 71 L59 53 Z" fill="#008c3b" />
+                <path d="M50 50 L29 71 L41 53 Z" fill="#005a25" />
+                <path d="M50 50 L29 71 L47 59 Z" fill="#008c3b" />
+                <path d="M50 9 L56.5 43.5 L50 50 Z" fill="#008c3b" />
+                <path d="M50 9 L43.5 43.5 L50 50 Z" fill="#005a25" />
+                <path d="M91 50 L56.5 56.5 L50 50 Z" fill="#008c3b" />
+                <path d="M91 50 L56.5 43.5 L50 50 Z" fill="#005a25" />
+                <path d="M50 91 L43.5 56.5 L50 50 Z" fill="#008c3b" />
+                <path d="M50 91 L56.5 56.5 L50 50 Z" fill="#005a25" />
+                <path d="M9 50 L43.5 43.5 L50 50 Z" fill="#008c3b" />
+                <path d="M9 50 L43.5 56.5 L50 50 Z" fill="#005a25" />
+              </g>
+              <circle cx="50" cy="50" r="3" fill="#ffffff" stroke="#007a33" stroke-width="1.2" />
+            </svg>
+          </div>
+        </div>
+        <span class="text-xs sm:text-sm font-extrabold tracking-widest text-emeraldRoyal-700 uppercase">
+          2027 Annual Party Lottery
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-black tracking-wide text-stone-900 leading-tight">
+        2027 旺年會抽獎系統｜<span class="bg-clip-text text-transparent bg-[linear-gradient(135deg,#397508_0%,#0a6d46_50%,#b87e0c_100%)]">版本挑選與風格預覽</span>
+      </h1>
+
+      <p class="max-w-2xl text-sm sm:text-base text-stone-600 font-medium leading-relaxed">
+        以下兩款版本皆具備完整抽獎功能與 <strong class="text-stone-800 font-bold">7 組主題配色即時切換</strong>。
+        您可以直接點擊縮圖下方的色票圓點搶先預覽配色，再點選按鈕進入完整畫面試玩體驗。
+      </p>
+    </header>
+
+    <!-- 雙版本比較主卡片區 -->
+    <main class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+
+      <!-- ===============================================================
+           卡片一：2027-1-可調色（經典兩欄式｜預設清新青蘋果）
+           =============================================================== -->
+      <article class="group bg-white/90 backdrop-blur-md border-2 border-apple-200 hover:border-apple-500 rounded-3xl p-5 sm:p-6 shadow-[0_14px_40px_rgba(62,124,18,0.10)] hover:shadow-[0_20px_48px_rgba(62,124,18,0.16)] transition-all duration-200 flex flex-col gap-5">
+        <!-- 標題與標籤 -->
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-1.5 min-w-0">
+            <div class="flex items-center flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-black bg-apple-100 text-apple-700 border border-apple-200">
+                版本一
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-600 border border-stone-200">
+                經典兩欄式
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-stone-900 tracking-wide">
+              2027-1-可調色
+            </h2>
+          </div>
+          <span id="v1-theme-pill" class="px-3 py-1 rounded-full text-xs font-extrabold border shrink-0 transition-colors duration-200">
+            預設：清新青蘋果
+          </span>
+        </div>
+
+        <!-- 互動式迷你版面縮圖（完全對應 2027-1 的兩欄配置） -->
+        <div id="v1-mockup" class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border-2 p-2 sm:p-2.5 flex flex-col gap-1.5 sm:gap-2 transition-all duration-300 shadow-inner">
+          <!-- 迷你頂欄 -->
+          <div id="v1-m-topbar" class="h-6 sm:h-7 rounded-lg px-2 flex items-center justify-between border transition-all duration-300 shrink-0">
+            <div class="flex items-center gap-1.5">
+              <span id="v1-m-logo" class="w-3.5 h-3.5 rounded-full bg-white border shrink-0"></span>
+              <span id="v1-m-title" class="text-[10px] sm:text-[11px] font-black tracking-wide whitespace-nowrap">2027 旺年會抽獎系統</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span id="v1-m-tool1" class="hidden sm:inline-block h-3.5 w-8 rounded"></span>
+              <span id="v1-m-tool2" class="hidden sm:inline-block h-3.5 w-8 rounded"></span>
+              <span id="v1-m-fs" class="h-3.5 w-7 rounded text-[7px] font-bold flex items-center justify-center">全屏</span>
+            </div>
+          </div>
+
+          <!-- 迷你兩欄主工作區 -->
+          <div class="flex-1 min-h-0 grid grid-cols-[minmax(0,1fr)_31%] gap-1.5 sm:gap-2">
+            <!-- 左欄：上方四等寬獎項按鈕 + 下方大舞台 -->
+            <div class="flex flex-col gap-1.5 min-h-0 min-w-0">
+              <div id="v1-m-switcher" class="grid grid-cols-4 gap-1 p-1 rounded-lg border shrink-0 transition-all duration-300">
+                <div id="v1-m-tab-active" class="h-5 sm:h-6 rounded flex items-center justify-center text-[7px] sm:text-[8px] font-black whitespace-nowrap overflow-hidden">總公司</div>
+                <div id="v1-m-tab-idle1" class="h-5 sm:h-6 rounded flex items-center justify-center text-[7px] sm:text-[8px] font-bold opacity-80">參加獎</div>
+                <div id="v1-m-tab-idle2" class="h-5 sm:h-6 rounded flex items-center justify-center text-[7px] sm:text-[8px] font-bold opacity-80">來賓獎</div>
+                <div id="v1-m-tab-idle3" class="h-5 sm:h-6 rounded flex items-center justify-center text-[7px] sm:text-[8px] font-bold opacity-80">加碼獎</div>
+              </div>
+
+              <!-- 迷你主開獎舞台 -->
+              <div id="v1-m-stage" class="relative flex-1 min-h-0 rounded-xl border-2 overflow-hidden flex flex-col items-center justify-between py-2 sm:py-3 px-2 transition-all duration-300">
+                <!-- 旋轉光芒星盤 SVG -->
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+                  <svg class="w-44 h-44 sm:w-56 sm:h-56 opacity-25 animate-slowSpin" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <g id="v1-m-sunburst" transform="translate(100,100)" fill="#d4af37">
+                      <polygon points="0,0 -6,-98 6,-98" transform="rotate(0)" />
+                      <polygon points="0,0 -6,-98 6,-98" transform="rotate(30)" />
+                      <polygon points="0,0 -6,-98 6,-98" transform="rotate(60)" />
+                      <polygon points="0,0 -6,-98 6,-98" transform="rotate(90)" />
+                      <polygon points="0,0 -6,-98 6,-98" transform="rotate(120)" />
+                      <polygon points="0,0 -6,-98 6,-98" transform="rotate(150)" />
+                      <polygon points="0,0 -6,-98 6,-98" transform="rotate(180)" />
+                      <polygon points="0,0 -6,-98 6,-98" transform="rotate(210)" />
+                      <polygon points="0,0 -6,-98 6,-98" transform="rotate(240)" />
+                      <polygon points="0,0 -6,-98 6,-98" transform="rotate(270)" />
+                      <polygon points="0,0 -6,-98 6,-98" transform="rotate(300)" />
+                      <polygon points="0,0 -6,-98 6,-98" transform="rotate(330)" />
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="relative z-10 flex flex-col items-center gap-0.5">
+                  <span id="v1-m-hero" class="px-2.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-black border">✦ 總公司特別獎</span>
+                </div>
+
+                <div class="relative z-10 flex flex-col items-center gap-1">
+                  <span id="v1-m-congrats" class="px-2 py-0.5 rounded-full text-[6px] sm:text-[7px] font-black tracking-widest">★ 恭 喜 中 獎 ★</span>
+                  <span id="v1-m-dept" class="px-2.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-extrabold border">資 訊 部</span>
+                  <span id="v1-m-name" class="text-base sm:text-xl font-black tracking-widest leading-none mt-0.5">林 怡 婷</span>
+                </div>
+
+                <div class="relative z-10">
+                  <span id="v1-m-draw" class="inline-flex items-center px-4 py-1 rounded-lg text-[8px] sm:text-[10px] font-black shadow-md">開始抽獎</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右欄：直式本輪中獎名單 -->
+            <div id="v1-m-side" class="rounded-xl border-2 p-1.5 flex flex-col gap-1 min-h-0 transition-all duration-300">
+              <div id="v1-m-side-head" class="text-[8px] sm:text-[9px] font-black pb-1 border-b flex items-center justify-between gap-1 shrink-0">
+                <span class="truncate">中獎名單</span>
+                <span id="v1-m-count-pill" class="px-1 py-0.5 rounded-full text-[6px] sm:text-[7px] font-bold shrink-0">已抽 3</span>
+              </div>
+              <div id="v1-m-latest" class="rounded-lg p-1.5 border shrink-0 flex flex-col gap-0.5">
+                <span id="v1-m-lw-badge" class="text-[6px] font-black px-1 rounded-full self-start">★ 最新</span>
+                <div class="flex items-center justify-between gap-1">
+                  <span id="v1-m-lw-name" class="text-[9px] sm:text-[10px] font-black truncate">林怡婷</span>
+                  <span id="v1-m-lw-dept" class="text-[6px] font-bold truncate hidden sm:inline">資訊部</span>
+                </div>
+              </div>
+              <div id="v1-m-hist1" class="rounded-md px-1.5 py-1 border flex items-center justify-between text-[7px] sm:text-[8px] font-bold shrink-0">
+                <span class="truncate">陳柏廷</span>
+                <span class="opacity-70 text-[6px] hidden sm:inline">運務</span>
+              </div>
+              <div id="v1-m-hist2" class="rounded-md px-1.5 py-1 border flex items-center justify-between text-[7px] sm:text-[8px] font-bold shrink-0">
+                <span class="truncate">張家瑋</span>
+                <span class="opacity-70 text-[6px] hidden sm:inline">財務</span>
+              </div>
+              <div class="mt-auto grid grid-cols-2 gap-1 pt-1 shrink-0">
+                <span id="v1-m-act1" class="h-4 rounded text-[6px] font-extrabold border flex items-center justify-center truncate">復原</span>
+                <span id="v1-m-act2" class="h-4 rounded text-[6px] font-extrabold border flex items-center justify-center truncate">備份</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 組主題配色快捷預覽圓點 -->
+        <div class="flex flex-col gap-2 bg-stone-50/90 border border-stone-200/80 rounded-2xl p-3">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-stone-700">點擊圓點預覽 7 組配色：</span>
+            <span id="v1-swatch-label" class="font-extrabold text-apple-700">清新青蘋果</span>
+          </div>
+          <div id="v1-swatches" class="flex items-center flex-wrap gap-2"></div>
+        </div>
+
+        <!-- 版本重點特色 -->
+        <ul class="space-y-2 text-sm text-stone-600 font-medium leading-relaxed flex-1">
+          <li class="flex items-start gap-2">
+            <span class="w-5 h-5 rounded-full bg-apple-100 text-apple-700 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</span>
+            <span><strong class="text-stone-800">上方四等寬獎項列＋右側直式名單欄</strong>，資訊動線直覺，適合筆電與會議室螢幕。</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-5 h-5 rounded-full bg-apple-100 text-apple-700 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</span>
+            <span>主舞台已加入同款<strong class="text-stone-800">旋轉光芒星盤與柔光光暈</strong>，揭曉瞬間亮眼不刺眼。</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-5 h-5 rounded-full bg-apple-100 text-apple-700 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</span>
+            <span>「復原上一抽／先備份再清空」固定於右側名單底部，空間寬敞俐落。</span>
+          </li>
+        </ul>
+
+        <!-- 進入按鈕列 -->
+        <div class="flex items-center gap-2.5 pt-1">
+          <a id="link-v1-main" href="./v1.html" class="flex-1 h-12 rounded-2xl bg-[linear-gradient(135deg,#74c41f_0%,#4b960e_100%)] hover:brightness-105 text-white font-black text-base tracking-wide shadow-[0_8px_20px_rgba(75,150,14,0.28)] hover:shadow-[0_12px_26px_rgba(75,150,14,0.36)] active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+            <span>進入試玩 2027-1-可調色</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a id="link-v1-blank" href="./v1.html" target="_blank" rel="noopener noreferrer" title="在新分頁開啟" aria-label="在新分頁開啟 2027-1-可調色" class="w-12 h-12 rounded-2xl bg-apple-50 hover:bg-apple-100 border border-apple-200 text-apple-700 flex items-center justify-center transition-colors shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           卡片二：2027-2-可調色（劇場三段式｜預設璀璨亮金）
+           =============================================================== -->
+      <article class="group bg-white/90 backdrop-blur-md border-2 border-champagne-200 hover:border-champagne-400 rounded-3xl p-5 sm:p-6 shadow-[0_14px_40px_rgba(140,90,4,0.10)] hover:shadow-[0_20px_48px_rgba(140,90,4,0.18)] transition-all duration-200 flex flex-col gap-5">
+        <!-- 標題與標籤 -->
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-1.5 min-w-0">
+            <div class="flex items-center flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-black bg-champagne-100 text-champagne-600 border border-champagne-200">
+                版本二
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-600 border border-stone-200">
+                劇場三段式
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-stone-900 tracking-wide">
+              2027-2-可調色
+            </h2>
+          </div>
+          <span id="v2-theme-pill" class="px-3 py-1 rounded-full text-xs font-extrabold border shrink-0 transition-colors duration-200">
+            預設：璀璨亮金
+          </span>
+        </div>
+
+        <!-- 互動式迷你版面縮圖（完全對應 2027-2 的劇場三段配置） -->
+        <div id="v2-mockup" class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border-2 p-2 sm:p-2.5 flex flex-col gap-1.5 sm:gap-2 transition-all duration-300 shadow-inner">
+          <!-- 迷你頂欄 -->
+          <div id="v2-m-topbar" class="h-6 sm:h-7 rounded-lg px-2 flex items-center justify-between border transition-all duration-300 shrink-0">
+            <div class="flex items-center gap-1.5">
+              <span id="v2-m-logo" class="w-3.5 h-3.5 rounded-full bg-white border-2 shrink-0"></span>
+              <span id="v2-m-title" class="text-[10px] sm:text-[11px] font-black tracking-wide whitespace-nowrap">2027 旺年會抽獎系統</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span id="v2-m-tool1" class="hidden sm:inline-block h-3.5 w-8 rounded"></span>
+              <span id="v2-m-tool2" class="hidden sm:inline-block h-3.5 w-8 rounded"></span>
+              <span id="v2-m-fs" class="h-3.5 w-7 rounded text-[7px] font-bold flex items-center justify-center">全屏</span>
+            </div>
+          </div>
+
+          <!-- 迷你劇場上排：左大舞台 + 右垂直獎項柱 -->
+          <div class="flex-1 min-h-0 grid grid-cols-[minmax(0,1fr)_25%] gap-1.5 sm:gap-2">
+            <!-- 左大舞台 -->
+            <div id="v2-m-stage" class="relative rounded-xl border-2 overflow-hidden flex flex-col items-center justify-between py-2 px-2 transition-all duration-300">
+              <!-- Art Deco 內框與旋轉星盤 -->
+              <div id="v2-m-innerframe" class="absolute inset-1 rounded-lg border pointer-events-none"></div>
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+                <svg class="w-44 h-44 sm:w-52 sm:h-52 opacity-30 animate-slowSpin" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                  <g id="v2-m-sunburst" transform="translate(100,100)" fill="#eab308">
+                    <polygon points="0,0 -6,-98 6,-98" transform="rotate(0)" />
+                    <polygon points="0,0 -6,-98 6,-98" transform="rotate(30)" />
+                    <polygon points="0,0 -6,-98 6,-98" transform="rotate(60)" />
+                    <polygon points="0,0 -6,-98 6,-98" transform="rotate(90)" />
+                    <polygon points="0,0 -6,-98 6,-98" transform="rotate(120)" />
+                    <polygon points="0,0 -6,-98 6,-98" transform="rotate(150)" />
+                    <polygon points="0,0 -6,-98 6,-98" transform="rotate(180)" />
+                    <polygon points="0,0 -6,-98 6,-98" transform="rotate(210)" />
+                    <polygon points="0,0 -6,-98 6,-98" transform="rotate(240)" />
+                    <polygon points="0,0 -6,-98 6,-98" transform="rotate(270)" />
+                    <polygon points="0,0 -6,-98 6,-98" transform="rotate(300)" />
+                    <polygon points="0,0 -6,-98 6,-98" transform="rotate(330)" />
+                  </g>
+                </svg>
+              </div>
+
+              <div class="relative z-10">
+                <span id="v2-m-hero" class="px-2.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-black border">❖ 總公司特別獎 ❖</span>
+              </div>
+
+              <div class="relative z-10 flex flex-col items-center gap-0.5">
+                <span id="v2-m-congrats" class="px-2 py-0.5 rounded-full text-[6px] sm:text-[7px] font-black tracking-widest border">★ 恭 喜 中 獎 ★</span>
+                <span id="v2-m-dept" class="px-2.5 py-0.5 rounded-full text-[7px] sm:text-[8px] font-extrabold border">資 訊 部</span>
+                <span id="v2-m-name" class="text-base sm:text-xl font-black tracking-widest leading-none">林 怡 婷</span>
+              </div>
+
+              <div class="relative z-10">
+                <span id="v2-m-draw" class="inline-flex items-center px-4 py-0.5 sm:py-1 rounded-full text-[8px] sm:text-[9px] font-black border shadow-md">開始抽獎</span>
+              </div>
+            </div>
+
+            <!-- 右側直列獎項柱（圖示+獎名 / 換行 已抽 X 人 置中） -->
+            <div id="v2-m-rail" class="rounded-xl border p-1 flex flex-col gap-1 min-h-0 transition-all duration-300">
+              <div id="v2-m-rtab-active" class="flex-1 rounded-lg border flex flex-col items-center justify-center px-0.5 leading-tight text-center">
+                <span class="text-[6px] sm:text-[7px] font-black whitespace-nowrap">總公司特別</span>
+                <span class="text-[5px] sm:text-[6px] opacity-85">已抽 3 人</span>
+              </div>
+              <div id="v2-m-rtab-1" class="flex-1 rounded-lg border flex flex-col items-center justify-center px-0.5 leading-tight text-center">
+                <span class="text-[6px] sm:text-[7px] font-bold">參加獎</span>
+                <span class="text-[5px] sm:text-[6px] opacity-75">已抽 0 人</span>
+              </div>
+              <div id="v2-m-rtab-2" class="flex-1 rounded-lg border flex flex-col items-center justify-center px-0.5 leading-tight text-center">
+                <span class="text-[6px] sm:text-[7px] font-bold">來賓獎</span>
+                <span class="text-[5px] sm:text-[6px] opacity-75">已抽 0 人</span>
+              </div>
+              <div id="v2-m-rtab-3" class="flex-1 rounded-lg border flex flex-col items-center justify-center px-0.5 leading-tight text-center">
+                <span class="text-[6px] sm:text-[7px] font-bold">加碼獎</span>
+                <span class="text-[5px] sm:text-[6px] opacity-75">已抽 0 人</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 迷你下排：全寬榮耀得主橫向長廊 -->
+          <div id="v2-m-dock" class="h-12 sm:h-14 rounded-xl border px-1.5 py-1 flex items-stretch gap-1.5 shrink-0 transition-all duration-300">
+            <div class="flex-1 min-w-0 flex items-stretch gap-1.5 overflow-hidden">
+              <div id="v2-m-latest" class="w-24 sm:w-28 rounded-lg border px-1.5 py-0.5 flex flex-col justify-center shrink-0">
+                <span id="v2-m-lw-badge" class="text-[5px] sm:text-[6px] font-black px-1 rounded-full self-start">★ 最新</span>
+                <span id="v2-m-lw-name" class="text-[8px] sm:text-[9px] font-black truncate leading-tight">林怡婷 資訊部</span>
+              </div>
+              <div id="v2-m-hist1" class="w-16 sm:w-20 rounded-lg border px-1.5 py-0.5 flex flex-col justify-center shrink-0">
+                <span class="text-[5px] opacity-70">#2</span>
+                <span class="text-[7px] sm:text-[8px] font-black truncate">陳柏廷</span>
+              </div>
+              <div id="v2-m-hist2" class="hidden sm:flex w-20 rounded-lg border px-1.5 py-0.5 flex-col justify-center shrink-0">
+                <span class="text-[5px] opacity-70">#1</span>
+                <span class="text-[8px] font-black truncate">張家瑋</span>
+              </div>
+            </div>
+            <div class="w-12 sm:w-14 flex flex-col gap-1 justify-center shrink-0 pl-1 border-l border-current/15">
+              <span id="v2-m-act1" class="flex-1 rounded text-[6px] font-extrabold border flex items-center justify-center">復原</span>
+              <span id="v2-m-act2" class="flex-1 rounded text-[6px] font-extrabold border flex items-center justify-center">備份</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 組主題配色快捷預覽圓點 -->
+        <div class="flex flex-col gap-2 bg-stone-50/90 border border-stone-200/80 rounded-2xl p-3">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-stone-700">點擊圓點預覽 7 組配色：</span>
+            <span id="v2-swatch-label" class="font-extrabold text-champagne-600">璀璨亮金</span>
+          </div>
+          <div id="v2-swatches" class="flex items-center flex-wrap gap-2"></div>
+        </div>
+
+        <!-- 版本重點特色 -->
+        <ul class="space-y-2 text-sm text-stone-600 font-medium leading-relaxed flex-1">
+          <li class="flex items-start gap-2">
+            <span class="w-5 h-5 rounded-full bg-champagne-100 text-champagne-600 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</span>
+            <span><strong class="text-stone-800">左側超大開獎舞台＋右側置中直列獎項卡片</strong>，視覺氣勢更飽滿。</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-5 h-5 rounded-full bg-champagne-100 text-champagne-600 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</span>
+            <span><strong class="text-stone-800">底部全寬橫向榮耀長廊</strong>，最新得主醒目置左，非常適合晚宴寬螢幕投影。</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-5 h-5 rounded-full bg-champagne-100 text-champagne-600 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</span>
+            <span>搭配 Art Deco 金框、背景飄浮金粉與雙翼禮砲紙屑，盛典儀式感十足。</span>
+          </li>
+        </ul>
+
+        <!-- 進入按鈕列 -->
+        <div class="flex items-center gap-2.5 pt-1">
+          <a id="link-v2-main" href="./v2.html" class="flex-1 h-12 rounded-2xl bg-[linear-gradient(135deg,#0d8254_0%,#064d31_100%)] border border-champagne-400 hover:brightness-105 text-[#fffaf0] font-black text-base tracking-wide shadow-[0_8px_20px_rgba(6,77,49,0.28)] hover:shadow-[0_12px_26px_rgba(6,77,49,0.38)] active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+            <span>進入試玩 2027-2-可調色</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a id="link-v2-blank" href="./v2.html" target="_blank" rel="noopener noreferrer" title="在新分頁開啟" aria-label="在新分頁開啟 2027-2-可調色" class="w-12 h-12 rounded-2xl bg-champagne-50 hover:bg-champagne-100 border border-champagne-200 text-champagne-600 flex items-center justify-center transition-colors shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </article>
+    </main>
+
+    <!-- 兩版差異與共通功能一覽 -->
+    <section class="bg-white/85 backdrop-blur-md border border-stone-200/90 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col gap-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <h3 class="text-base sm:text-lg font-black text-stone-900">兩款版本快速比較</h3>
+        <span class="text-xs font-bold text-stone-500">兩版完全共用同一套抽獎邏輯與資料格式</span>
+      </div>
+
+      <!-- RWD 表格 -->
+      <div class="overflow-x-auto rounded-2xl border border-stone-200">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[520px]">
+          <thead>
+            <tr class="bg-stone-100/90 text-stone-700 font-extrabold border-b border-stone-200">
+              <th class="px-4 py-3">比較項目</th>
+              <th class="px-4 py-3 text-apple-700">2027-1-可調色（經典兩欄）</th>
+              <th class="px-4 py-3 text-champagne-600">2027-2-可調色（劇場三段）</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-100 bg-white font-medium text-stone-600">
+            <tr>
+              <td class="px-4 py-3 font-bold text-stone-800">預設主視覺</td>
+              <td class="px-4 py-3">清新蘋果綠 × 香檳金</td>
+              <td class="px-4 py-3">香檳珍珠白 × 皇家翡翠 × 緋紅印璽</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-bold text-stone-800">獎項切換位置</td>
+              <td class="px-4 py-3">主舞台上方，4 等寬橫向按鈕</td>
+              <td class="px-4 py-3">主舞台右側，4 張置中直列卡片</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-bold text-stone-800">中獎名單排版</td>
+              <td class="px-4 py-3">右側直式卡片（最新得主置頂）</td>
+              <td class="px-4 py-3">下方全寬橫向長廊（最新得主置左）</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-bold text-stone-800">舞台動態特效</td>
+              <td class="px-4 py-3">旋轉光芒星盤＋柔焦光暈＋單點紙屑</td>
+              <td class="px-4 py-3">星盤光暈＋雙側燈束＋金粉粒子＋雙翼禮砲紙屑</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-bold text-stone-800">建議使用情境</td>
+              <td class="px-4 py-3">簡潔清晰、筆電與一般投影</td>
+              <td class="px-4 py-3">豪華大器、大型晚宴寬螢幕舞台</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 共通功能徽章列 -->
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <span class="text-xs font-extrabold text-stone-500 mr-1">兩版皆內建：</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 border border-stone-200">完整還原原 Excel VBA 邏輯</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 border border-stone-200">7 組主題配色即時切換</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 border border-stone-200">只顯示「已抽 X 人」</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 border border-stone-200">自訂 LOGO 同步舞台浮水印</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 border border-stone-200">0–10 秒滾動動畫自訂</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 border border-stone-200">Excel / CSV 匯入匯出</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 border border-stone-200">全螢幕舞台模式</span>
+      </div>
+    </section>
+
+    <!-- 頁尾操作與提醒 -->
+    <footer class="mt-auto pt-2 pb-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+      <p class="text-center sm:text-left font-medium leading-relaxed">
+        本頁內建 24 筆示範名單供試玩預覽；所有抽獎紀錄與設定皆僅保存於各自瀏覽器本機，不影響正式名單。
+      </p>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btn-copy-url" class="px-3.5 py-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 font-bold transition-colors flex items-center gap-1.5 shadow-sm">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>複製本頁網址</span>
+        </button>
+        <button type="button" id="btn-open-deploy" class="px-3.5 py-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 font-bold transition-colors shadow-sm">
+          部署檔名說明
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 部署檔名說明 Modal -->
+  <div id="modal-deploy" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/45 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl border border-stone-200 shadow-2xl overflow-hidden animate-fadeSlide">
+      <div class="px-5 py-4 bg-stone-50 border-b border-stone-200 flex items-center justify-between">
+        <h3 class="text-base font-black text-stone-900">雲端上傳檔名配置說明</h3>
+        <button type="button" id="btn-close-deploy" class="w-8 h-8 rounded-full bg-white hover:bg-stone-200 border border-stone-200 text-stone-700 font-black flex items-center justify-center transition-colors">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-sm text-stone-600 leading-relaxed">
+        <p>上傳至 Netlify Drop、GitHub Pages 或公司內網前，請將三個 HTML 檔案放進<strong class="text-stone-900">同一個資料夾</strong>並重新命名：</p>
+        <div class="bg-stone-50 border border-stone-200 rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm font-bold text-stone-800">
+          <div class="flex items-center justify-between gap-2">
+            <span>版本挑選首頁（本頁）</span>
+            <span class="px-2 py-0.5 rounded-lg bg-apple-100 text-apple-700 font-mono">index.html</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span>2027-1-可調色</span>
+            <span class="px-2 py-0.5 rounded-lg bg-stone-200 text-stone-800 font-mono">v1.html</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span>2027-2-可調色</span>
+            <span class="px-2 py-0.5 rounded-lg bg-champagne-100 text-champagne-600 font-mono">v2.html</span>
+          </div>
+        </div>
+        <p class="text-xs text-stone-500">
+          若您希望使用不同的檔案名稱，直接編輯本檔案腳本頂部的 <code class="px-1 py-0.5 bg-stone-100 rounded text-stone-700">VERSION_LINKS</code> 即可。
+        </p>
+      </div>
+      <div class="px-5 py-3.5 bg-stone-50 border-t border-stone-200 flex justify-end">
+        <button type="button" id="btn-ok-deploy" class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-sm font-bold transition-colors">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       2027 旺年會版本挑選首頁 — 互動預覽與分享腳本
+       說明：此頁面不會讀寫正式抽獎系統的 localStorage，確保資料完全隔離安全。
+       ===================================================================== */
+
+    // 若要更改上傳後的檔案名稱，修改這裡即可
+    const VERSION_LINKS = {
+      v1: './v1.html', // 對應 2027-1-可調色
+      v2: './v2.html'  // 對應 2027-2-可調色
+    };
+
+    // 7 組主題配色完整對應（與 2027-1 / 2027-2 保持一致）
+    const PREVIEW_THEMES = [
+      {
+        id: 'apple-green', name: '清新青蘋果',
+        dot: '#63b11b',
+        pillBg: '#e8f5d5', pillColor: '#397508', pillBorder: '#b9dd9a',
+        shellBg: 'linear-gradient(145deg,#ecf8de 0%,#def1c8 100%)', shellBorder: '#b9dd9a',
+        barBg: 'rgba(255,255,255,0.88)', barBorder: '#b9dd9a', titleColor: '#18300e',
+        toolBg: '#eef9e1', fsBg: '#63b11b', fsColor: '#ffffff',
+        stageBg: 'radial-gradient(circle at 50% 45%,#f9fef2 0%,#d9eec2 100%)', stageBorder: '#9fd46e',
+        sunburst: '#d4af37', heroBg: '#e0f4c9', heroColor: '#24500f', heroBorder: '#9fd46e',
+        congratsBg: '#d4af37', congratsColor: '#ffffff', congratsBorder: '#fff5cc',
+        deptBg: '#e2f5cc', deptColor: '#24520f', deptBorder: '#a7da7b', nameColor: '#132c11',
+        drawBg: 'linear-gradient(135deg,#77c91e,#4b960e)', drawColor: '#ffffff', drawBorder: '#daf2b2',
+        railBg: 'rgba(255,255,255,0.78)', railBorder: '#bfe0a0',
+        tabActiveBg: 'linear-gradient(135deg,#74c41f,#4d9a0d)', tabActiveColor: '#ffffff', tabActiveBorder: '#daf2b2',
+        tabIdleBg: 'rgba(255,255,255,0.72)', tabIdleColor: '#3a6121', tabIdleBorder: '#cde6b7',
+        dockBg: 'linear-gradient(165deg,#f1f9e6,#d2e9b9)', dockBorder: '#b3dc90',
+        latestBg: 'linear-gradient(145deg,#fffdf4,#f1fbe5)', latestBorder: '#d4af37',
+        latestBadgeBg: '#d4af37', latestBadgeColor: '#ffffff', latestText: '#163013',
+        histBg: 'rgba(255,255,255,0.75)', histBorder: '#bee09e', histText: '#18300e',
+        actBg: 'rgba(255,255,255,0.92)', actBorder: '#bcdca0', actColor: '#18300e'
+      },
+      {
+        id: 'bright-gold', name: '璀璨亮金',
+        dot: '#d89f20',
+        pillBg: '#fbf1d6', pillColor: '#8c5a04', pillBorder: '#ecd08c',
+        shellBg: 'linear-gradient(155deg,#fffdf6 0%,#f1dcab 100%)', shellBorder: '#d89f20',
+        barBg: 'rgba(255,254,249,0.94)', barBorder: '#d89f20', titleColor: '#4a2a02',
+        toolBg: '#f9ecd0', fsBg: '#0c7e51', fsColor: '#fff8de',
+        stageBg: 'radial-gradient(ellipse at 50% 45%,#ffffff 0%,#f4e2b3 82%,#e8cb86 100%)', stageBorder: '#d89f20',
+        sunburst: '#eab308', heroBg: 'linear-gradient(135deg,#0d8254,#043d27)', heroColor: '#fffdf0', heroBorder: '#f2c85b',
+        congratsBg: '#c41834', congratsColor: '#fffef6', congratsBorder: '#f7dc84',
+        deptBg: '#eefaf4', deptColor: '#043823', deptBorder: '#d89f20', nameColor: '#7d4200',
+        drawBg: 'linear-gradient(135deg,#e12644,#8c0b20)', drawColor: '#fffdf4', drawBorder: '#f7dc84',
+        railBg: 'rgba(255,252,242,0.92)', railBorder: '#d89f20',
+        tabActiveBg: 'linear-gradient(135deg,#0d8254,#043d27)', tabActiveColor: '#fffaf0', tabActiveBorder: '#ecc046',
+        tabIdleBg: 'rgba(255,255,255,0.88)', tabIdleColor: '#593909', tabIdleBorder: '#e8d094',
+        dockBg: 'linear-gradient(180deg,#fffef9,#f3dfb0)', dockBorder: '#d89f20',
+        latestBg: 'linear-gradient(135deg,#c41834,#630716)', latestBorder: '#f2c85b',
+        latestBadgeBg: '#f5cb5c', latestBadgeColor: '#2f1702', latestText: '#fffdf4',
+        histBg: '#fffdf4', histBorder: '#e5c878', histText: '#2f1b03',
+        actBg: '#fffaf0', actBorder: '#d89f20', actColor: '#593909'
+      },
+      {
+        id: 'royal-obsidian', name: '黑金豪金版',
+        dot: '#0f2e1f',
+        pillBg: '#0f241b', pillColor: '#f8de8c', pillBorder: '#c99220',
+        shellBg: 'linear-gradient(165deg,#040907 0%,#071711 55%,#030705 100%)', shellBorder: '#c99220',
+        barBg: 'rgba(8,22,16,0.95)', barBorder: '#b48a2c', titleColor: '#fef3c7',
+        toolBg: '#10281d', fsBg: '#f0c954', fsColor: '#1c1002',
+        stageBg: 'radial-gradient(ellipse at 50% 45%,#145838 0%,#071a12 60%,#030906 100%)', stageBorder: '#e2b13c',
+        sunburst: '#f0c954', heroBg: '#103424', heroColor: '#fef3c7', heroBorder: '#f0c954',
+        congratsBg: '#be123c', congratsColor: '#fffdf2', congratsBorder: '#f8de8c',
+        deptBg: '#0d3222', deptColor: '#fef3c7', deptBorder: '#d4af37', nameColor: '#fde68a',
+        drawBg: 'linear-gradient(135deg,#fff1b8,#c99220)', drawColor: '#1c0f02', drawBorder: '#fff6d1',
+        railBg: 'rgba(10,26,19,0.92)', railBorder: '#b48a2c',
+        tabActiveBg: 'linear-gradient(135deg,#21573b,#071911)', tabActiveColor: '#fffdf2', tabActiveBorder: '#f0c954',
+        tabIdleBg: 'rgba(16,42,30,0.70)', tabIdleColor: '#c9c3ad', tabIdleBorder: '#3b4a3e',
+        dockBg: 'linear-gradient(180deg,#0b1c14,#050d09)', dockBorder: '#b48a2c',
+        latestBg: 'linear-gradient(135deg,#5e0c21,#13251d)', latestBorder: '#f8de8c',
+        latestBadgeBg: '#f0c954', latestBadgeColor: '#1f1102', latestText: '#fffdf2',
+        histBg: '#0e261b', histBorder: '#574e2c', histText: '#fbf8ee',
+        actBg: '#10281d', actBorder: '#b48a2c', actColor: '#fef3c7'
+      },
+      {
+        id: 'imperial-red', name: '赤紅賀歲金',
+        dot: '#9e1226',
+        pillBg: '#fee2e2', pillColor: '#991b1b', pillBorder: '#fca5a5',
+        shellBg: 'linear-gradient(160deg,#3b050d 0%,#5c0b17 50%,#240308 100%)', shellBorder: '#f4c85b',
+        barBg: 'rgba(58,7,15,0.94)', barBorder: '#d9a441', titleColor: '#fef3c7',
+        toolBg: '#62101c', fsBg: '#f4c85b', fsColor: '#3a060e',
+        stageBg: 'radial-gradient(ellipse at 50% 45%,#a5192d 0%,#540814 60%,#240308 100%)', stageBorder: '#f4c85b',
+        sunburst: '#fde68a', heroBg: '#7a0e1e', heroColor: '#fff8dc', heroBorder: '#fde68a',
+        congratsBg: '#eab308', congratsColor: '#460510', congratsBorder: '#fffbe6',
+        deptBg: '#720e1c', deptColor: '#fff5cc', deptBorder: '#fde68a', nameColor: '#fef08a',
+        drawBg: 'linear-gradient(135deg,#fff3c4,#d98d12)', drawColor: '#3d060e', drawBorder: '#fffbe6',
+        railBg: 'rgba(64,9,18,0.92)', railBorder: '#d9a441',
+        tabActiveBg: 'linear-gradient(135deg,#c21c33,#4d0610)', tabActiveColor: '#fffdf2', tabActiveBorder: '#fde68a',
+        tabIdleBg: 'rgba(108,18,32,0.72)', tabIdleColor: '#f3d5bf', tabIdleBorder: '#82313b',
+        dockBg: 'linear-gradient(180deg,#400912,#200409)', dockBorder: '#d9a441',
+        latestBg: 'linear-gradient(135deg,#e09f24,#8a3d06)', latestBorder: '#fff5cc',
+        latestBadgeBg: '#5e0c18', latestBadgeColor: '#fde68a', latestText: '#ffffff',
+        histBg: '#5c0e1b', histBorder: '#9e5446', histText: '#fff7eb',
+        actBg: '#6c1220', actBorder: '#d9a441', actColor: '#fff2c6'
+      },
+      {
+        id: 'sapphire-gala', name: '星空藍鑽',
+        dot: '#1d4ed8',
+        pillBg: '#e0f2fe', pillColor: '#1e3a8a', pillBorder: '#93c5fd',
+        shellBg: 'linear-gradient(165deg,#040b1e 0%,#0a1f44 50%,#030712 100%)', shellBorder: '#e8d094',
+        barBg: 'rgba(8,22,48,0.95)', barBorder: '#88aee0', titleColor: '#f0f9ff',
+        toolBg: '#10264e', fsBg: '#e8c166', fsColor: '#0a1936',
+        stageBg: 'radial-gradient(ellipse at 50% 45%,#1c56b2 0%,#081636 60%,#040a1a 100%)', stageBorder: '#e8d094',
+        sunburst: '#93c5fd', heroBg: '#1d4ed8', heroColor: '#f8fafc', heroBorder: '#e8d094',
+        congratsBg: '#0284c7', congratsColor: '#ffffff', congratsBorder: '#f1dd9e',
+        deptBg: '#102e66', deptColor: '#e0f2fe', deptBorder: '#e8d094', nameColor: '#f1dd9e',
+        drawBg: 'linear-gradient(135deg,#fff4d1,#b58826)', drawColor: '#0a1936', drawBorder: '#fffbe6',
+        railBg: 'rgba(10,24,54,0.92)', railBorder: '#88aee0',
+        tabActiveBg: 'linear-gradient(135deg,#1d4ed8,#091c46)', tabActiveColor: '#f8fafc', tabActiveBorder: '#e8d094',
+        tabIdleBg: 'rgba(18,42,86,0.72)', tabIdleColor: '#cbd5e1', tabIdleBorder: '#345285',
+        dockBg: 'linear-gradient(180deg,#0a1836,#040a18)', dockBorder: '#88aee0',
+        latestBg: 'linear-gradient(135deg,#1d4ed8,#08183d)', latestBorder: '#f1dd9e',
+        latestBadgeBg: '#f1dd9e', latestBadgeColor: '#0a1936', latestText: '#ffffff',
+        histBg: '#102854', histBorder: '#3a5d94', histText: '#f1f5f9',
+        actBg: '#122c5a', actBorder: '#88aee0', actColor: '#e0f2fe'
+      },
+      {
+        id: 'sakura-champagne', name: '玫瑰香檳',
+        dot: '#b84268',
+        pillBg: '#fce7f0', pillColor: '#8c2748', pillBorder: '#dfa3b0',
+        shellBg: 'linear-gradient(155deg,#fffafb 0%,#f0cbd3 100%)', shellBorder: '#c98895',
+        barBg: 'rgba(255,252,253,0.94)', barBorder: '#c98895', titleColor: '#461728',
+        toolBg: '#f8e6ea', fsBg: '#9d2e53', fsColor: '#fff6f8',
+        stageBg: 'radial-gradient(ellipse at 50% 45%,#ffffff 0%,#f4d8df 82%,#e8bcc7 100%)', stageBorder: '#c98895',
+        sunburst: '#d8a27c', heroBg: 'linear-gradient(135deg,#9d2e53,#6e1a39)', heroColor: '#fff9fa', heroBorder: '#f2c6ce',
+        congratsBg: '#c67887', congratsColor: '#ffffff', congratsBorder: '#fff4ec',
+        deptBg: '#fdf2f4', deptColor: '#6e1a39', deptBorder: '#c98895', nameColor: '#6e1a39',
+        drawBg: 'linear-gradient(135deg,#d84b76,#751234)', drawColor: '#fffafb', drawBorder: '#fce2e7',
+        railBg: 'rgba(255,252,253,0.92)', railBorder: '#c98895',
+        tabActiveBg: 'linear-gradient(135deg,#9d2e53,#4d0e25)', tabActiveColor: '#fff9fa', tabActiveBorder: '#f0c2cc',
+        tabIdleBg: 'rgba(255,255,255,0.88)', tabIdleColor: '#703249', tabIdleBorder: '#e8c4cc',
+        dockBg: 'linear-gradient(180deg,#fffafb,#f1ccd4)', dockBorder: '#c98895',
+        latestBg: 'linear-gradient(135deg,#a83258,#4d1026)', latestBorder: '#f3c4cf',
+        latestBadgeBg: '#fff4eb', latestBadgeColor: '#4d1026', latestText: '#ffffff',
+        histBg: '#fffafb', histBorder: '#dfa3b0', histText: '#461728',
+        actBg: '#fffafb', actBorder: '#c98895', actColor: '#6b243f'
+      },
+      {
+        id: 'evergreen-classic', name: '長榮墨綠金',
+        dot: '#007a33',
+        pillBg: '#dcfce7', pillColor: '#005a25', pillBorder: '#86efac',
+        shellBg: 'linear-gradient(160deg,#01200f 0%,#004620 50%,#011409 100%)', shellBorder: '#f2c85b',
+        barBg: 'rgba(1,36,16,0.95)', barBorder: '#c9a648', titleColor: '#f0fdf4',
+        toolBg: '#02421e', fsBg: '#e85a2a', fsColor: '#ffffff',
+        stageBg: 'radial-gradient(ellipse at 50% 45%,#007a33 0%,#02381a 60%,#01160a 100%)', stageBorder: '#f2c85b',
+        sunburst: '#86efac', heroBg: '#006a2c', heroColor: '#ffffff', heroBorder: '#f2c85b',
+        congratsBg: '#e85a2a', congratsColor: '#ffffff', congratsBorder: '#ffe8b8',
+        deptBg: '#005c27', deptColor: '#ecfdf5', deptBorder: '#f2c85b', nameColor: '#fff4c4',
+        drawBg: 'linear-gradient(135deg,#ff894c,#b83c12)', drawColor: '#ffffff', drawBorder: '#ffe8b8',
+        railBg: 'rgba(1,38,18,0.92)', railBorder: '#c9a648',
+        tabActiveBg: 'linear-gradient(135deg,#008c3b,#012e14)', tabActiveColor: '#ffffff', tabActiveBorder: '#f2c85b',
+        tabIdleBg: 'rgba(2,68,30,0.72)', tabIdleColor: '#c5dfd0', tabIdleBorder: '#1f5e39',
+        dockBg: 'linear-gradient(180deg,#012612,#011208)', dockBorder: '#c9a648',
+        latestBg: 'linear-gradient(135deg,#e85a2a,#013317)', latestBorder: '#ffe8b8',
+        latestBadgeBg: '#f2c85b', latestBadgeColor: '#012812', latestText: '#ffffff',
+        histBg: '#02421e', histBorder: '#287046', histText: '#f4fbf6',
+        actBg: '#024620', actBorder: '#c9a648', actColor: '#ecfdf5'
+      }
+    ];
+
+    /**
+     * 顯示自訂 Toast 通知（不使用原生 alert）
+     */
+    function showToast(msg, isError = false) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = `px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold shadow-lg animate-fadeSlide border ${
+        isError
+          ? 'bg-red-700 border-red-300 text-white'
+          : 'bg-stone-900 border-stone-600 text-white'
+      }`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => el.remove(), 320);
+      }, 2600);
+    }
+
+    /**
+     * 將選定主題即時套用至指定版本的迷你縮圖預覽
+     */
+    function applyMockupTheme(versionKey, themeId) {
+      try {
+        const th = PREVIEW_THEMES.find(t => t.id === themeId) || PREVIEW_THEMES[0];
+        const prefix = `${versionKey}-m`;
+        const byId = (suffix) => document.getElementById(`${prefix}-${suffix}`);
+
+        const mockup = document.getElementById(`${versionKey}-mockup`);
+        if (mockup) {
+          mockup.style.background = th.shellBg;
+          mockup.style.borderColor = th.shellBorder;
+        }
+
+        const pill = document.getElementById(`${versionKey}-theme-pill`);
+        if (pill) {
+          const isDefault = (versionKey === 'v1' && th.id === 'apple-green') || (versionKey === 'v2' && th.id === 'bright-gold');
+          pill.textContent = isDefault ? `預設：${th.name}` : `預覽：${th.name}`;
+          pill.style.background = th.pillBg;
+          pill.style.color = th.pillColor;
+          pill.style.borderColor = th.pillBorder;
+        }
+
+        const swatchLabel = document.getElementById(`${versionKey}-swatch-label`);
+        if (swatchLabel) swatchLabel.textContent = th.name;
+
+        const topbar = byId('topbar');
+        if (topbar) {
+          topbar.style.background = th.barBg;
+          topbar.style.borderColor = th.barBorder;
+        }
+        const logo = byId('logo');
+        if (logo) logo.style.borderColor = th.stageBorder;
+        const title = byId('title');
+        if (title) title.style.color = th.titleColor;
+        const tool1 = byId('tool1');
+        if (tool1) tool1.style.background = th.toolBg;
+        const tool2 = byId('tool2');
+        if (tool2) tool2.style.background = th.toolBg;
+        const fs = byId('fs');
+        if (fs) {
+          fs.style.background = th.fsBg;
+          fs.style.color = th.fsColor;
+        }
+
+        const stage = byId('stage');
+        if (stage) {
+          stage.style.background = th.stageBg;
+          stage.style.borderColor = th.stageBorder;
+        }
+        const innerFrame = byId('innerframe');
+        if (innerFrame) innerFrame.style.borderColor = th.stageBorder;
+
+        const sunburst = byId('sunburst');
+        if (sunburst) sunburst.setAttribute('fill', th.sunburst);
+
+        const hero = byId('hero');
+        if (hero) {
+          hero.style.background = th.heroBg;
+          hero.style.color = th.heroColor;
+          hero.style.borderColor = th.heroBorder;
+        }
+        const congrats = byId('congrats');
+        if (congrats) {
+          congrats.style.background = th.congratsBg;
+          congrats.style.color = th.congratsColor;
+          congrats.style.borderColor = th.congratsBorder;
+        }
+        const dept = byId('dept');
+        if (dept) {
+          dept.style.background = th.deptBg;
+          dept.style.color = th.deptColor;
+          dept.style.borderColor = th.deptBorder;
+        }
+        const name = byId('name');
+        if (name) name.style.color = th.nameColor;
+        const draw = byId('draw');
+        if (draw) {
+          draw.style.background = th.drawBg;
+          draw.style.color = th.drawColor;
+          draw.style.borderColor = th.drawBorder;
+        }
+
+        // 版本一專屬元件：上方四等寬獎項列 + 右側直式名單
+        if (versionKey === 'v1') {
+          const sw = byId('switcher');
+          if (sw) {
+            sw.style.background = th.railBg;
+            sw.style.borderColor = th.railBorder;
+          }
+          const tActive = byId('tab-active');
+          if (tActive) {
+            tActive.style.background = th.tabActiveBg;
+            tActive.style.color = th.tabActiveColor;
+          }
+          ['tab-idle1', 'tab-idle2', 'tab-idle3'].forEach(k => {
+            const el = byId(k);
+            if (el) {
+              el.style.background = th.tabIdleBg;
+              el.style.color = th.tabIdleColor;
+            }
+          });
+          const side = byId('side');
+          if (side) {
+            side.style.background = th.dockBg;
+            side.style.borderColor = th.dockBorder;
+          }
+          const sideHead = byId('side-head');
+          if (sideHead) {
+            sideHead.style.color = th.titleColor;
+            sideHead.style.borderColor = th.dockBorder;
+          }
+          const countPill = byId('count-pill');
+          if (countPill) {
+            countPill.style.background = th.fsBg;
+            countPill.style.color = th.fsColor;
+          }
+        }
+
+        // 版本二專屬元件：右側直列獎項柱 + 底部橫向長廊
+        if (versionKey === 'v2') {
+          const rail = byId('rail');
+          if (rail) {
+            rail.style.background = th.railBg;
+            rail.style.borderColor = th.railBorder;
+          }
+          const rtActive = byId('rtab-active');
+          if (rtActive) {
+            rtActive.style.background = th.tabActiveBg;
+            rtActive.style.color = th.tabActiveColor;
+            rtActive.style.borderColor = th.tabActiveBorder;
+          }
+          ['rtab-1', 'rtab-2', 'rtab-3'].forEach(k => {
+            const el = byId(k);
+            if (el) {
+              el.style.background = th.tabIdleBg;
+              el.style.color = th.tabIdleColor;
+              el.style.borderColor = th.tabIdleBorder;
+            }
+          });
+          const dock = byId('dock');
+          if (dock) {
+            dock.style.background = th.dockBg;
+            dock.style.borderColor = th.dockBorder;
+            dock.style.color = th.titleColor;
+          }
+        }
+
+        // 共用名單卡與底部按鈕配色
+        const latest = byId('latest');
+        if (latest) {
+          latest.style.background = th.latestBg;
+          latest.style.borderColor = th.latestBorder;
+        }
+        const lwBadge = byId('lw-badge');
+        if (lwBadge) {
+          lwBadge.style.background = th.latestBadgeBg;
+          lwBadge.style.color = th.latestBadgeColor;
+        }
+        const lwName = byId('lw-name');
+        if (lwName) lwName.style.color = th.latestText;
+        const lwDept = byId('lw-dept');
+        if (lwDept) lwDept.style.color = th.latestText;
+
+        ['hist1', 'hist2'].forEach(k => {
+          const el = byId(k);
+          if (el) {
+            el.style.background = th.histBg;
+            el.style.borderColor = th.histBorder;
+            el.style.color = th.histText;
+          }
+        });
+        ['act1', 'act2'].forEach(k => {
+          const el = byId(k);
+          if (el) {
+            el.style.background = th.actBg;
+            el.style.borderColor = th.actBorder;
+            el.style.color = th.actColor;
+          }
+        });
+
+        // 更新圓點選中框狀態
+        const swWrap = document.getElementById(`${versionKey}-swatches`);
+        if (swWrap) {
+          swWrap.querySelectorAll('button[data-tid]').forEach(btn => {
+            const active = btn.dataset.tid === th.id;
+            btn.classList.toggle('ring-2', active);
+            btn.classList.toggle('ring-stone-800', active);
+            btn.classList.toggle('ring-offset-2', active);
+            btn.classList.toggle('scale-110', active);
+          });
+        }
+      } catch (err) {
+        console.error('applyMockupTheme error:', err);
+      }
+    }
+
+    /**
+     * 產生指定卡片的 7 組主題圓點按鈕
+     */
+    function renderSwatches(versionKey, defaultThemeId) {
+      const container = document.getElementById(`${versionKey}-swatches`);
+      if (!container) return;
+      container.innerHTML = PREVIEW_THEMES.map(th => `
+        <button
+          type="button"
+          data-tid="${th.id}"
+          title="預覽：${th.name}"
+          aria-label="預覽 ${th.name} 配色"
+          class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-white shadow-sm hover:scale-110 transition-transform cursor-pointer focus:outline-none"
+          style="background: ${th.dot};"
+        ></button>
+      `).join('');
+
+      container.querySelectorAll('button[data-tid]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyMockupTheme(versionKey, btn.dataset.tid);
+        });
+      });
+
+      applyMockupTheme(versionKey, defaultThemeId);
+    }
+
+    /**
+     * 複製目前頁面網址（使用 document.execCommand 以相容各類內嵌框架）
+     */
+    function copyCurrentUrl() {
+      try {
+        const text = window.location.href;
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(temp);
+        if (ok) {
+          showToast('已複製本頁網址，可以直接貼給主管！');
+        } else {
+          showToast('瀏覽器限制自動複製，請手動複製網址列。', true);
+        }
+      } catch (err) {
+        console.error('copyCurrentUrl failed:', err);
+        showToast('無法自動複製，請手動複製網址列。', true);
+      }
+    }
+
+    /**
+     * 綁定連結與彈窗事件
+     */
+    function initPortal() {
+      try {
+        // 同步設定兩版連結網址
+        document.getElementById('link-v1-main').href = VERSION_LINKS.v1;
+        document.getElementById('link-v1-blank').href = VERSION_LINKS.v1;
+        document.getElementById('link-v2-main').href = VERSION_LINKS.v2;
+        document.getElementById('link-v2-blank').href = VERSION_LINKS.v2;
+
+        // 初始化兩張卡片的 7 組主題互動預覽
+        renderSwatches('v1', 'apple-green');
+        renderSwatches('v2', 'bright-gold');
+
+        // 複製網址按鈕
+        document.getElementById('btn-copy-url').addEventListener('click', copyCurrentUrl);
+
+        // 部署檔名說明彈窗
+        const modal = document.getElementById('modal-deploy');
+        const openModal = () => {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        };
+        const closeModal = () => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        };
+
+        document.getElementById('btn-open-deploy').addEventListener('click', openModal);
+        document.getElementById('btn-close-deploy').addEventListener('click', closeModal);
+        document.getElementById('btn-ok-deploy').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        });
+      } catch (err) {
+        console.error('initPortal failed:', err);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initPortal);
+  </script>
+</body>
+</html>
